@@ -3,332 +3,814 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>High Noon Cuts — Video Editing & Post-Production</title>
-  <meta name="description" content="High Noon Cuts is an independent video editing and post-production studio crafting films, commercials, music videos, and social campaigns.">
-  <meta property="og:title" content="High Noon Cuts — Video Editing & Post-Production">
-  <meta property="og:description" content="Cinematic editing, sound, and color for brands and filmmakers.">
-  <meta property="og:type" content="website">
-  <meta name="theme-color" content="#17130f">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2317130f'/%3E%3Ctext x='50' y='72' font-size='72' text-anchor='middle' fill='%23aa3f2b'%3E✦%3C/text%3E%3C/svg%3E">
+
+  <meta
+    name="description"
+    content="Dust & Frame is an independent post-production studio crafting cinematic edits, color, sound, and motion for brands with a story to tell."
+  >
+  <meta name="theme-color" content="#15120f">
+
+  <title>Dust & Frame — Cinematic Post-Production</title>
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700&family=Rye&display=swap" rel="stylesheet">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700&family=Rye&display=swap"
+    rel="stylesheet"
+  >
+
   <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
-  <noscript>
-    <style>.loader { display: none; } .reveal { opacity: 1; transform: none; }</style>
-  </noscript>
+
+  <script>
+    document.documentElement.classList.add('js');
+  </script>
 </head>
 
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <div class="loader" aria-hidden="true">
-    <div class="loader__brand"><span class="loader__star">✦</span> HIGH NOON CUTS</div>
-    <div class="loader__track"><span></span></div>
-    <p>Threading the reel…</p>
+  <!-- Loading screen -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <span class="preloader__star">✦</span>
+      <p class="preloader__brand">Dust & Frame</p>
+      <div class="preloader__track">
+        <span></span>
+      </div>
+      <span class="preloader__label">Saddling up</span>
+    </div>
   </div>
 
+  <!-- Film-grain texture -->
   <div class="grain" aria-hidden="true"></div>
-  <div class="progress" aria-hidden="true"><span></span></div>
-  <div class="cursor-dot" aria-hidden="true"></div>
-  <div class="cursor-ring" aria-hidden="true"></div>
 
-  <header class="site-header">
-    <a class="brand" href="#top" aria-label="High Noon Cuts, back to top">
-      <span class="brand__mark" aria-hidden="true">✦</span>
-      <span class="brand__text">HIGH NOON <small>CUTS & POST</small></span>
+  <!-- Desktop cursor -->
+  <div class="cursor" aria-hidden="true">
+    <span class="cursor__dot"></span>
+    <span class="cursor__label">Play</span>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <a class="brand" href="#top" aria-label="Dust and Frame home">
+      <span class="brand__mark">✦</span>
+      <span class="brand__name">Dust <i>&</i> Frame</span>
+      <span class="brand__descriptor">Post-production<br>studio</span>
     </a>
-    <nav class="main-nav" aria-label="Main navigation">
-      <a href="#work">Work <span>01</span></a>
-      <a href="#services">Services <span>02</span></a>
-      <a href="#process">Process <span>03</span></a>
-      <a href="#studio">Studio <span>04</span></a>
+
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <a href="#work"><span>01</span> Work</a>
+      <a href="#studio"><span>02</span> Studio</a>
+      <a href="#services"><span>03</span> Services</a>
+      <a href="#process"><span>04</span> Process</a>
     </nav>
-    <a class="header-cta" href="#contact">Start a project <span aria-hidden="true">↗</span></a>
-    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+
+    <a class="header-cta" href="#contact" data-magnetic>
+      Start a project
+      <span aria-hidden="true">↗</span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      id="menu-toggle"
+      type="button"
+      aria-label="Open navigation"
+      aria-expanded="false"
+      aria-controls="site-nav"
+    >
+      <span></span>
+      <span></span>
+    </button>
   </header>
 
   <main id="main-content">
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <img class="hero__background" src="https://images.unsplash.com/photo-1533130061792-64b345e4a833?auto=format&fit=crop&w=2200&q=90" alt="" fetchpriority="high">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="hero__media" aria-hidden="true">
+        <img
+          src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=2200&q=88"
+          alt=""
+          data-parallax
+        >
+      </div>
+
       <div class="hero__shade" aria-hidden="true"></div>
-      <div class="hero__sun" aria-hidden="true"></div>
-      <div class="hero__content">
-        <div class="hero__topline">
-          <p><span class="status-dot"></span> Booking select projects</p>
-          <p>Independent post-production studio</p>
-        </div>
-        <div class="hero__title-wrap">
-          <p class="eyebrow hero__eyebrow">Film · Story · Dust</p>
-          <h1 id="hero-title">Make every frame <em>legendary.</em></h1>
-        </div>
+
+      <div class="hero__content container">
+        <p class="eyebrow hero__eyebrow">
+          <span></span>
+          Independent post-production · Marfa, Texas
+        </p>
+
+        <h1 class="hero__title" aria-label="Cut with grit">
+          <span class="title-line"><span>Cut with</span></span>
+          <span class="title-line title-line--outline"><span>Grit.</span></span>
+        </h1>
+
         <div class="hero__bottom">
-          <p class="hero__intro">Cinematic editing, sound, and color for brands and filmmakers who would rather be remembered than simply watched.</p>
+          <p class="hero__intro">
+            We turn raw footage into films with dust on their boots
+            and a story in their bones.
+          </p>
+
           <div class="hero__actions">
-            <button class="reel-button magnetic" type="button" data-showreel>
-              <span class="reel-button__icon" aria-hidden="true">▶</span>
-              <span>Play showreel <small>01:24 min</small></span>
+            <button
+              class="showreel-button"
+              type="button"
+              data-video="https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
+              data-video-title="Dust & Frame — 2025 Showreel"
+              data-cursor="play"
+              data-magnetic
+            >
+              <span class="showreel-button__icon" aria-hidden="true">▶</span>
+              <span>Watch showreel</span>
+              <small>01:24</small>
             </button>
-            <a class="text-link" href="#work">Explore selected work <span aria-hidden="true">↓</span></a>
+
+            <a class="text-link text-link--light" href="#work">
+              Explore selected work
+              <span aria-hidden="true">↓</span>
+            </a>
           </div>
         </div>
-        <div class="hero__coordinates" aria-hidden="true"><span>36.7783° N</span><span>119.4179° W</span></div>
       </div>
-      <a class="scroll-cue" href="#work" aria-label="Scroll to selected work"><span>Scroll to ride</span><i></i></a>
+
+      <div class="hero__stamp" aria-hidden="true">
+        <span>Est.</span>
+        <strong>✦</strong>
+        <span>2012</span>
+      </div>
+
+      <div class="hero__scroll" aria-hidden="true">
+        <span>Scroll to ride</span>
+        <i></i>
+      </div>
     </section>
 
-    <div class="ticker" aria-hidden="true">
+    <!-- Moving capability ticker -->
+    <div class="ticker" aria-label="Our capabilities">
       <div class="ticker__track">
-        <span>EDITING WITH INSTINCT</span><i>✦</i><span>COLOR WITH CHARACTER</span><i>✦</i><span>SOUND WITH SOUL</span><i>✦</i><span>STORIES WORTH REMEMBERING</span><i>✦</i>
-        <span>EDITING WITH INSTINCT</span><i>✦</i><span>COLOR WITH CHARACTER</span><i>✦</i><span>SOUND WITH SOUL</span><i>✦</i><span>STORIES WORTH REMEMBERING</span><i>✦</i>
+        <span>Film editing</span><i>✦</i>
+        <span>Color grading</span><i>✦</i>
+        <span>Sound design</span><i>✦</i>
+        <span>Motion graphics</span><i>✦</i>
+        <span>Story first</span><i>✦</i>
+        <span>Film editing</span><i>✦</i>
+        <span>Color grading</span><i>✦</i>
+        <span>Sound design</span><i>✦</i>
+        <span>Motion graphics</span><i>✦</i>
+        <span>Story first</span><i>✦</i>
       </div>
     </div>
 
-    <section class="section work" id="work" aria-labelledby="work-title">
-      <div class="section-heading reveal">
-        <div><p class="eyebrow">01 / Selected cuts</p><h2 id="work-title">Stories, sharpened.</h2></div>
-        <p class="section-heading__copy">A selection of commercials, music films, and branded stories— each built around rhythm, emotion, and a reason to keep watching.</p>
-      </div>
-      <div class="work-toolbar reveal">
-        <div class="filters" role="group" aria-label="Filter projects">
-          <button class="is-active" type="button" data-filter="all" aria-pressed="true">All work <sup>06</sup></button>
-          <button type="button" data-filter="commercial" aria-pressed="false">Commercial <sup>02</sup></button>
-          <button type="button" data-filter="music" aria-pressed="false">Music <sup>02</sup></button>
-          <button type="button" data-filter="film" aria-pressed="false">Film <sup>02</sup></button>
+    <!-- Studio introduction -->
+    <section class="studio section" id="studio">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="section-index">01 / The studio</p>
+          <p class="section-note">Good footage deserves<br>a damn good edit.</p>
         </div>
-        <span class="work-toolbar__note">Click a project for case notes</span>
-      </div>
-      <div class="project-grid">
-        <article class="project-card reveal" data-category="commercial">
-          <div class="project-card__media">
-            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=85" alt="Mountain landscape at sunrise" loading="lazy">
-            <span class="project-card__number">01</span>
-            <button class="project-open" type="button" data-project="ridgeline">View case <span aria-hidden="true">↗</span></button>
-          </div>
-          <div class="project-card__info"><div><p>Ridgeline Supply Co.</p><h3>Built for the Wild</h3></div><span>Commercial · 2025</span></div>
-        </article>
-        <article class="project-card reveal" data-category="music">
-          <div class="project-card__media">
-            <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=1400&q=85" alt="Musician performing under dramatic light" loading="lazy">
-            <span class="project-card__number">02</span>
-            <button class="project-open" type="button" data-project="neon">View case <span aria-hidden="true">↗</span></button>
-          </div>
-          <div class="project-card__info"><div><p>Mara Voss</p><h3>Neon Renegade</h3></div><span>Music video · 2025</span></div>
-        </article>
-        <article class="project-card reveal" data-category="film">
-          <div class="project-card__media">
-            <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1400&q=85" alt="Open road beneath a cloudy sky" loading="lazy">
-            <span class="project-card__number">03</span>
-            <button class="project-open" type="button" data-project="lastlight">View case <span aria-hidden="true">↗</span></button>
-          </div>
-          <div class="project-card__info"><div><p>Juniper Films</p><h3>Before the Last Light</h3></div><span>Short film · 2024</span></div>
-        </article>
-        <article class="project-card reveal" data-category="commercial">
-          <div class="project-card__media">
-            <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1400&q=85" alt="Motorcycle parked outdoors" loading="lazy">
-            <span class="project-card__number">04</span>
-            <button class="project-open" type="button" data-project="ironhorse">View case <span aria-hidden="true">↗</span></button>
-          </div>
-          <div class="project-card__info"><div><p>Ironhorse Motorworks</p><h3>No Quiet Roads</h3></div><span>Campaign · 2024</span></div>
-        </article>
-        <article class="project-card reveal" data-category="music">
-          <div class="project-card__media">
-            <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1400&q=85" alt="Crowd at a live music performance" loading="lazy">
-            <span class="project-card__number">05</span>
-            <button class="project-open" type="button" data-project="dust">View case <span aria-hidden="true">↗</span></button>
-          </div>
-          <div class="project-card__info"><div><p>The Canyon Saints</p><h3>Dust &amp; Amplifiers</h3></div><span>Live session · 2024</span></div>
-        </article>
-        <article class="project-card reveal" data-category="film">
-          <div class="project-card__media">
-            <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=85" alt="Cabin beside a mountain lake" loading="lazy">
-            <span class="project-card__number">06</span>
-            <button class="project-open" type="button" data-project="wayhome">View case <span aria-hidden="true">↗</span></button>
-          </div>
-          <div class="project-card__info"><div><p>North Fork Documentary Unit</p><h3>The Long Way Home</h3></div><span>Documentary · 2023</span></div>
-        </article>
-      </div>
-    </section>
 
-    <section class="grade-section" aria-labelledby="grade-title">
-      <div class="grade-section__inner">
-        <div class="grade-visual reveal">
-          <div class="grade-frame" style="--grade: 54%;">
-            <img class="grade-image grade-image--before" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=90" alt="Desert road before color grading" loading="lazy">
-            <img class="grade-image grade-image--after" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=90" alt="" loading="lazy" aria-hidden="true">
-            <span class="grade-label grade-label--before">Log / Before</span>
-            <span class="grade-label grade-label--after">Final / After</span>
-            <span class="grade-divider" aria-hidden="true"><i>↔</i></span>
-            <input class="grade-range" type="range" min="0" max="100" value="54" aria-label="Compare footage before and after color grading">
-          </div>
-          <p class="grade-hint">Drag to inspect the grade</p>
+        <div class="studio__statement reveal">
+          <h2>
+            Not just a pretty cut.
+            <span>A story that stays in the saddle.</span>
+          </h2>
         </div>
-        <div class="grade-copy reveal">
-          <p class="eyebrow">The finishing room</p>
-          <h2 id="grade-title">From flat footage to full-blooded film.</h2>
-          <p>The cut finds the story. The finish gives it a pulse. Every project receives a deliberate treatment across image, sound, pacing, and delivery—never a one-size-fits-all preset.</p>
-          <ul class="detail-list">
-            <li><span>01</span><div><strong>Editorial rhythm</strong><p>Structure, performance selects, pacing, and narrative clarity.</p></div></li>
-            <li><span>02</span><div><strong>Color with intent</strong><p>Shot matching, look development, skin tones, and final polish.</p></div></li>
-            <li><span>03</span><div><strong>Sound that lands</strong><p>Dialogue cleanup, sound design, music editing, and final mix.</p></div></li>
-          </ul>
+
+        <div class="studio__grid">
+          <figure class="studio__image reveal">
+            <div class="image-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=1400&q=85"
+                alt="A horse standing in open country"
+                loading="lazy"
+              >
+            </div>
+            <figcaption>
+              <span>Fig. 01</span>
+              <span>Wild stories, carefully told.</span>
+            </figcaption>
+          </figure>
+
+          <div class="studio__copy reveal" style="--delay: 120ms">
+            <span class="western-label">Our philosophy</span>
+
+            <p class="studio__lead">
+              The best edit is the one you feel before you notice.
+              We find the rhythm, chase the honest moment, and cut
+              everything that gets in its way.
+            </p>
+
+            <p>
+              From a sixteen-second social spot to a feature-length
+              documentary, our small senior team brings cinematic craft,
+              straight talk, and a stubborn attention to detail.
+            </p>
+
+            <a class="text-link" href="#services">
+              See what we do
+              <span aria-hidden="true">↗</span>
+            </a>
+
+            <svg class="route-line" viewBox="0 0 300 110" aria-hidden="true">
+              <path d="M5 83C40 20 84 109 126 53S215 13 289 43"/>
+              <circle cx="6" cy="83" r="4"/>
+              <path d="M278 34l12 9-13 7"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="stats reveal">
+          <div class="stat">
+            <strong><span data-count="12">0</span><sup>+</sup></strong>
+            <p>Years behind<br>the timeline</p>
+          </div>
+          <div class="stat">
+            <strong><span data-count="280">0</span><sup>+</sup></strong>
+            <p>Films delivered<br>with care</p>
+          </div>
+          <div class="stat">
+            <strong><span data-count="41">0</span><sup>M</sup></strong>
+            <p>Organic views<br>and counting</p>
+          </div>
+          <div class="stat">
+            <strong><span data-count="19">0</span></strong>
+            <p>Industry selections<br>& awards</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section services" id="services" aria-labelledby="services-title">
-      <div class="section-heading reveal">
-        <div><p class="eyebrow">02 / Services</p><h2 id="services-title">One studio. Whole story.</h2></div>
-        <p class="section-heading__copy">Bring a hard drive, a rough assembly, or nothing but an idea. The scope is shaped around your film—not the other way around.</p>
+    <!-- Selected work -->
+    <section class="work section section--dark" id="work">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="section-index">02 / Selected work</p>
+          <p class="section-note">A few stories we’ve<br>helped bring home.</p>
+        </div>
+
+        <div class="work__top reveal">
+          <h2>Made to be<br><span>remembered.</span></h2>
+
+          <div class="work-filters" aria-label="Filter projects">
+            <button class="is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="commercial" aria-pressed="false">Commercial</button>
+            <button type="button" data-filter="music" aria-pressed="false">Music</button>
+            <button type="button" data-filter="documentary" aria-pressed="false">Documentary</button>
+          </div>
+        </div>
+
+        <div class="project-grid">
+          <article class="project-card project-card--large reveal" data-category="commercial">
+            <button
+              class="project-card__button"
+              type="button"
+              data-video="https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4"
+              data-video-title="Where the West Begins"
+              data-video-meta="Commercial · Edit, Color & Sound"
+              data-cursor="play"
+              aria-label="Play Where the West Begins"
+            >
+              <span class="project-card__image">
+                <img
+                  src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1800&q=85"
+                  alt="Desert landscape beneath a dramatic sky"
+                  loading="lazy"
+                >
+              </span>
+              <span class="project-card__number">01</span>
+              <span class="project-card__play" aria-hidden="true">▶</span>
+              <span class="project-card__info">
+                <span>
+                  <strong>Where the West Begins</strong>
+                  <small>Commercial · Edit, Color & Sound</small>
+                </span>
+                <i>02:14</i>
+              </span>
+            </button>
+          </article>
+
+          <article class="project-card project-card--small reveal" data-category="music" style="--delay: 100ms">
+            <button
+              class="project-card__button"
+              type="button"
+              data-video="https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4"
+              data-video-title="Neon Saddle"
+              data-video-meta="Music Video · Edit & VFX"
+              data-cursor="play"
+              aria-label="Play Neon Saddle"
+            >
+              <span class="project-card__image">
+                <img
+                  src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1400&q=85"
+                  alt="City lights glowing at night"
+                  loading="lazy"
+                >
+              </span>
+              <span class="project-card__number">02</span>
+              <span class="project-card__play" aria-hidden="true">▶</span>
+              <span class="project-card__info">
+                <span>
+                  <strong>Neon Saddle</strong>
+                  <small>Music Video · Edit & VFX</small>
+                </span>
+                <i>03:42</i>
+              </span>
+            </button>
+          </article>
+
+          <article class="project-card project-card--small reveal" data-category="documentary">
+            <button
+              class="project-card__button"
+              type="button"
+              data-video="https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4"
+              data-video-title="Last Light"
+              data-video-meta="Documentary · Edit & Color"
+              data-cursor="play"
+              aria-label="Play Last Light"
+            >
+              <span class="project-card__image">
+                <img
+                  src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1400&q=85"
+                  alt="Golden sunlight across an open landscape"
+                  loading="lazy"
+                >
+              </span>
+              <span class="project-card__number">03</span>
+              <span class="project-card__play" aria-hidden="true">▶</span>
+              <span class="project-card__info">
+                <span>
+                  <strong>Last Light</strong>
+                  <small>Documentary · Edit & Color</small>
+                </span>
+                <i>18:06</i>
+              </span>
+            </button>
+          </article>
+
+          <article class="project-card project-card--large reveal" data-category="commercial" style="--delay: 100ms">
+            <button
+              class="project-card__button"
+              type="button"
+              data-video="https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4"
+              data-video-title="American Thunder"
+              data-video-meta="Brand Film · Full Post-Production"
+              data-cursor="play"
+              aria-label="Play American Thunder"
+            >
+              <span class="project-card__image">
+                <img
+                  src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1800&q=85"
+                  alt="Vintage cinema production equipment"
+                  loading="lazy"
+                >
+              </span>
+              <span class="project-card__number">04</span>
+              <span class="project-card__play" aria-hidden="true">▶</span>
+              <span class="project-card__info">
+                <span>
+                  <strong>American Thunder</strong>
+                  <small>Brand Film · Full Post-Production</small>
+                </span>
+                <i>01:48</i>
+              </span>
+            </button>
+          </article>
+
+          <article class="project-card project-card--full reveal" data-category="documentary">
+            <button
+              class="project-card__button"
+              type="button"
+              data-video="https://storage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4"
+              data-video-title="The Long Way Home"
+              data-video-meta="Short Documentary · Story Edit & Sound"
+              data-cursor="play"
+              aria-label="Play The Long Way Home"
+            >
+              <span class="project-card__image">
+                <img
+                  src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2000&q=85"
+                  alt="A remote cabin beside a mountain lake"
+                  loading="lazy"
+                >
+              </span>
+              <span class="project-card__number">05</span>
+              <span class="project-card__play" aria-hidden="true">▶</span>
+              <span class="project-card__info">
+                <span>
+                  <strong>The Long Way Home</strong>
+                  <small>Short Documentary · Story Edit & Sound</small>
+                </span>
+                <i>12:28</i>
+              </span>
+            </button>
+          </article>
+        </div>
       </div>
-      <div class="service-grid">
-        <article class="service-card reveal">
-          <div class="service-card__top"><span>01</span><span aria-hidden="true">✂</span></div>
-          <h3>Video Editing</h3>
-          <p>Narrative structure, performance, pacing, and the thousands of tiny decisions that make a film feel inevitable.</p>
-          <ul><li>Commercials &amp; brand films</li><li>Music videos &amp; social campaigns</li><li>Documentary &amp; narrative editing</li><li>Trailers, teasers &amp; cutdowns</li></ul>
-          <div class="service-card__price"><span>Projects from</span><strong>$1,200</strong></div>
-        </article>
-        <article class="service-card service-card--featured reveal">
-          <span class="service-card__badge">Most wanted</span>
-          <div class="service-card__top"><span>02</span><span aria-hidden="true">✦</span></div>
-          <h3>Full Post-Production</h3>
-          <p>One continuous creative process from first assembly to final master, with every detail pulling in the same direction.</p>
-          <ul><li>Everything in video editing</li><li>Color grading &amp; finishing</li><li>Sound design &amp; audio mix</li><li>Motion titles &amp; delivery versions</li></ul>
-          <div class="service-card__price"><span>Projects from</span><strong>$2,400</strong></div>
-        </article>
-        <article class="service-card reveal">
-          <div class="service-card__top"><span>03</span><span aria-hidden="true">◉</span></div>
-          <h3>Finishing &amp; Color</h3>
-          <p>A focused finishing pass for films already cut, giving your images cohesion, contrast, texture, and a distinct point of view.</p>
-          <ul><li>Look development</li><li>Shot matching &amp; color grade</li><li>Dialogue cleanup &amp; mix</li><li>Mastering for web, social &amp; broadcast</li></ul>
-          <div class="service-card__price"><span>Projects from</span><strong>$800</strong></div>
-        </article>
-      </div>
-      <p class="services-note reveal">Need something less conventional? <a href="#contact">Let’s shape a custom scope ↗</a></p>
     </section>
 
-    <section class="process" id="process" aria-labelledby="process-title">
-      <div class="process__inner">
+    <!-- Services -->
+    <section class="services section" id="services">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="section-index">03 / Services</p>
+          <p class="section-note">One trusted partner.<br>Every post-production detail.</p>
+        </div>
+
+        <div class="services__layout">
+          <div class="services__intro reveal">
+            <h2>From raw rushes<br>to <span>final render.</span></h2>
+            <p>
+              Bring us in for one piece of the puzzle or hand us the reins.
+              Every project gets a tailored team and a clear, calm workflow.
+            </p>
+          </div>
+
+          <div class="service-list reveal">
+            <article class="service-item is-open">
+              <button
+                class="service-item__trigger"
+                type="button"
+                aria-expanded="true"
+                aria-controls="service-panel-1"
+              >
+                <span class="service-item__number">01</span>
+                <span class="service-item__title">Film editing</span>
+                <span class="service-item__price">From $2,400</span>
+                <span class="service-item__icon" aria-hidden="true"></span>
+              </button>
+              <div class="service-item__answer" id="service-panel-1">
+                <div>
+                  <p>
+                    Story structure, selective pulls, pacing, performance,
+                    and the thousands of tiny decisions that make a film sing.
+                  </p>
+                  <ul>
+                    <li>Commercials & brand films</li>
+                    <li>Documentary & narrative</li>
+                    <li>Music videos</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <article class="service-item">
+              <button
+                class="service-item__trigger"
+                type="button"
+                aria-expanded="false"
+                aria-controls="service-panel-2"
+              >
+                <span class="service-item__number">02</span>
+                <span class="service-item__title">Color & finishing</span>
+                <span class="service-item__price">From $900</span>
+                <span class="service-item__icon" aria-hidden="true"></span>
+              </button>
+              <div class="service-item__answer" id="service-panel-2">
+                <div>
+                  <p>
+                    A cohesive, cinematic look built around your story—from
+                    clean naturalism to something with a little more dust.
+                  </p>
+                  <ul>
+                    <li>Creative color grading</li>
+                    <li>Shot matching & cleanup</li>
+                    <li>Mastering & delivery</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <article class="service-item">
+              <button
+                class="service-item__trigger"
+                type="button"
+                aria-expanded="false"
+                aria-controls="service-panel-3"
+              >
+                <span class="service-item__number">03</span>
+                <span class="service-item__title">Sound & mix</span>
+                <span class="service-item__price">From $750</span>
+                <span class="service-item__icon" aria-hidden="true"></span>
+              </button>
+              <div class="service-item__answer" id="service-panel-3">
+                <div>
+                  <p>
+                    Detailed sonic worlds, clean dialogue, and a final mix
+                    that translates from the theater to the phone.
+                  </p>
+                  <ul>
+                    <li>Sound design & editing</li>
+                    <li>Dialogue cleanup</li>
+                    <li>Stereo & surround mixing</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <article class="service-item">
+              <button
+                class="service-item__trigger"
+                type="button"
+                aria-expanded="false"
+                aria-controls="service-panel-4"
+              >
+                <span class="service-item__number">04</span>
+                <span class="service-item__title">Motion & titles</span>
+                <span class="service-item__price">From $1,200</span>
+                <span class="service-item__icon" aria-hidden="true"></span>
+              </button>
+              <div class="service-item__answer" id="service-panel-4">
+                <div>
+                  <p>
+                    Design-led animation and graphics that belong in the film,
+                    never just on top of it.
+                  </p>
+                  <ul>
+                    <li>Title sequences</li>
+                    <li>2D motion design</li>
+                    <li>Screen replacement & cleanup</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <article class="service-item">
+              <button
+                class="service-item__trigger"
+                type="button"
+                aria-expanded="false"
+                aria-controls="service-panel-5"
+              >
+                <span class="service-item__number">05</span>
+                <span class="service-item__title">Social cutdowns</span>
+                <span class="service-item__price">From $600</span>
+                <span class="service-item__icon" aria-hidden="true"></span>
+              </button>
+              <div class="service-item__answer" id="service-panel-5">
+                <div>
+                  <p>
+                    Platform-native versions that protect the craft while
+                    earning attention in the first three seconds.
+                  </p>
+                  <ul>
+                    <li>Vertical & square reframing</li>
+                    <li>Hook-focused short edits</li>
+                    <li>Captions & versioned delivery</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section class="process section section--rust" id="process">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="section-index">04 / The trail</p>
+          <p class="section-note">No black boxes.<br>No unnecessary drama.</p>
+        </div>
+
         <div class="process__heading reveal">
-          <p class="eyebrow">03 / The trail</p>
-          <h2 id="process-title">No guesswork.<br>No vanished editors.</h2>
-          <p>Clear milestones, focused feedback rounds, and a dependable delivery date. You will always know where your film stands.</p>
+          <h2>A straight shoot<br>from start to finish.</h2>
+          <p>
+            Clear milestones, useful feedback rounds, and a senior editor
+            in your corner from kickoff to delivery.
+          </p>
         </div>
-        <ol class="process-list">
-          <li class="reveal"><span class="process-list__number">01</span><div><h3>The scout</h3><p>A short call to discuss the story, audience, footage, deliverables, references, and deadline.</p><small>Discovery · Estimate · Schedule</small></div></li>
-          <li class="reveal"><span class="process-list__number">02</span><div><h3>The first cut</h3><p>Footage is organized and the strongest structure emerges. You receive a private review link with timecoded comments.</p><small>Assembly · Selects · Story cut</small></div></li>
-          <li class="reveal"><span class="process-list__number">03</span><div><h3>The fine cut</h3><p>Together, we tighten performances, refine transitions, develop the sound, and make every beat earn its place.</p><small>Two feedback rounds · Revisions</small></div></li>
-          <li class="reveal"><span class="process-list__number">04</span><div><h3>The high noon</h3><p>Color, mix, titles, quality control, and exports. Final files arrive clearly named and ready for every destination.</p><small>Finish · Master · Archive</small></div></li>
+
+        <ol class="process__steps">
+          <li class="reveal">
+            <span class="process__number">01</span>
+            <span class="process__icon" aria-hidden="true">✦</span>
+            <h3>Talk story</h3>
+            <p>We dig into the audience, ambition, footage, timeline, and what success looks like.</p>
+            <small>Kickoff · 30–45 min</small>
+          </li>
+          <li class="reveal" style="--delay: 80ms">
+            <span class="process__number">02</span>
+            <span class="process__icon" aria-hidden="true">✦</span>
+            <h3>Find the film</h3>
+            <p>We organize, select, and build the story. You get a clear first cut—not a rough excuse.</p>
+            <small>Assembly · First cut</small>
+          </li>
+          <li class="reveal" style="--delay: 160ms">
+            <span class="process__number">03</span>
+            <span class="process__icon" aria-hidden="true">✦</span>
+            <h3>Sharpen it</h3>
+            <p>Structured review rounds tighten pacing and details without losing the original spark.</p>
+            <small>Review · Refinement</small>
+          </li>
+          <li class="reveal" style="--delay: 240ms">
+            <span class="process__number">04</span>
+            <span class="process__icon" aria-hidden="true">✦</span>
+            <h3>Send it home</h3>
+            <p>Color, sound, graphics, captions, and every delivery spec—checked and ready to ride.</p>
+            <small>Finish · Delivery</small>
+          </li>
         </ol>
       </div>
     </section>
 
-    <section class="section studio" id="studio" aria-labelledby="studio-title">
-      <div class="studio__image reveal">
-        <img src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=1400&q=85" alt="Video editor working at a studio desk" loading="lazy">
-        <div class="studio__stamp" aria-hidden="true"><span>EST.</span><strong>2018</strong><span>INDEPENDENT</span></div>
-      </div>
-      <div class="studio__copy reveal">
-        <p class="eyebrow">04 / Behind the timeline</p>
-        <h2 id="studio-title">Small crew.<br>Big-screen standards.</h2>
-        <p class="studio__lead">High Noon Cuts is an independent editing practice led by a simple belief: technical polish matters, but feeling matters more.</p>
-        <p>
-          You work directly with the person cutting your film. No account
-          layers, no handoffs to an unseen team, and no feedback lost in
-          translation.
-        </p>
-        <ul class="studio__facts">
-          <li><strong data-count="120" data-suffix="+">0</strong><span>Projects delivered</span></li>
-          <li><strong data-count="48" data-suffix="">0</strong><span>Happy clients</span></li>
-          <li><strong data-count="7" data-suffix="">0</strong><span>Years on the trail</span></li>
-        </ul>
-        <a class="text-link text-link--dark" href="#contact">Say howdy <span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
-
     <!-- Testimonials -->
-    <section class="quotes" aria-labelledby="quotes-title">
-      <div class="quotes__inner">
-        <p class="eyebrow reveal">Word around town</p>
-        <h2 id="quotes-title" class="visually-hidden">Client testimonials</h2>
-        <div class="quote-slider reveal" data-slider>
-          <blockquote class="is-active"><p>“They found the film inside our footage. We changed almost nothing after the first cut.”</p><cite>Dana Whitlock — Ridgeline Supply Co.</cite></blockquote>
-          <blockquote><p>“Fast, honest, and the color work made our video look like a feature.”</p><cite>Mara Voss — Recording artist</cite></blockquote>
-          <blockquote><p>“Clear milestones and zero drama. Best post experience we’ve had.”</p><cite>Tom Reyes — Juniper Films</cite></blockquote>
+    <section class="testimonials section section--dark">
+      <div class="container">
+        <div class="testimonial__top reveal">
+          <p class="section-index">05 / Word from the trail</p>
+          <div class="testimonial__controls">
+            <button id="testimonial-prev" type="button" aria-label="Previous testimonial">←</button>
+            <span><b id="testimonial-current">01</b> / 03</span>
+            <button id="testimonial-next" type="button" aria-label="Next testimonial">→</button>
+          </div>
         </div>
-        <div class="quote-dots" role="group" aria-label="Choose testimonial">
-          <button type="button" class="is-active" aria-label="Testimonial 1"></button>
-          <button type="button" aria-label="Testimonial 2"></button>
-          <button type="button" aria-label="Testimonial 3"></button>
-        </div>
-      </div>
-    </section>
 
-    <!-- FAQ -->
-    <section class="section faq" id="faq" aria-labelledby="faq-title">
-      <div class="faq__heading reveal">
-        <p class="eyebrow">Fine print</p>
-        <h2 id="faq-title">Questions?</h2>
-      </div>
-      <div class="faq__list reveal">
-        <details><summary>How long does a project take?</summary><p>Most edits take one to three weeks depending on footage volume and deliverables. Rush schedules are possible.</p></details>
-        <details><summary>How many revisions are included?</summary><p>Two focused feedback rounds are included. Extra rounds are billed at a simple hourly rate.</p></details>
-        <details><summary>How do I send my footage?</summary><p>Any cloud drive or shipped hard drive works. We’ll agree on the best way during the first call.</p></details>
-        <details><summary>Can you work with my existing cut?</summary><p>Yes. The Finishing & Color package is built for films that are already edited.</p></details>
+        <div class="testimonial-slider reveal" aria-live="polite">
+          <figure class="testimonial-slide is-active">
+            <blockquote>
+              “They found a film in our footage that we didn’t even know was there.
+              The pacing, the sound, the color—it finally felt like us.”
+            </blockquote>
+            <figcaption>
+              <strong>Maya Chen</strong>
+              <span>Creative Director · Range Supply Co.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="testimonial-slide" aria-hidden="true">
+            <blockquote>
+              “Dust & Frame are the rare collaborators who care about the tiny details
+              without ever losing sight of the big idea. Calm, fast, and seriously good.”
+            </blockquote>
+            <figcaption>
+              <strong>Jonah Reed</strong>
+              <span>Executive Producer · Northline Films</span>
+            </figcaption>
+          </figure>
+
+          <figure class="testimonial-slide" aria-hidden="true">
+            <blockquote>
+              “The first cut landed, the process was painless, and the final film blew
+              past every benchmark we had. We booked the next project immediately.”
+            </blockquote>
+            <figcaption>
+              <strong>Elena Torres</strong>
+              <span>Brand Director · Wilder Goods</span>
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
     <!-- Contact -->
-    <section class="contact" id="contact" aria-labelledby="contact-title">
-      <div class="contact__inner">
-        <div class="reveal">
-          <p class="eyebrow">Ride with us</p>
-          <h2 id="contact-title">Got a film that needs finishing?</h2>
-          <p class="contact__lead">Tell us about your project. Replies come within one business day.</p>
+    <section class="contact section" id="contact">
+      <div class="container">
+        <div class="contact__heading reveal">
+          <p class="western-label">Now booking select projects</p>
+          <h2>Got a story<br>in the <span>saddle?</span></h2>
+          <p>
+            Tell us where you’re headed. We’ll reply within two business days
+            with next steps, honest timing, and a clear estimate.
+          </p>
         </div>
-        <form class="contact-form reveal" id="contact-form" novalidate>
-          <label>Name<input name="name" required autocomplete="name"></label>
-          <label>Email<input name="email" type="email" required autocomplete="email"></label>
-          <label>Service
-            <select name="service">
-              <option>Video Editing</option>
-              <option>Full Post-Production</option>
-              <option>Finishing &amp; Color</option>
-              <option>Something custom</option>
-            </select>
-          </label>
-          <label>Your project<textarea name="message" rows="4" required></textarea></label>
-          <button class="button button--light" type="submit">Send message <i aria-hidden="true">→</i></button>
-          <p class="form-status" role="status" aria-live="polite"></p>
-        </form>
+
+        <div class="contact__grid">
+          <div class="contact__details reveal">
+            <div>
+              <small>Prefer email?</small>
+              <a href="mailto:hello@dustandframe.studio">hello@dustandframe.studio</a>
+            </div>
+            <div>
+              <small>Home range</small>
+              <p>Marfa, Texas<br>Working worldwide</p>
+            </div>
+            <div>
+              <small>Studio time</small>
+              <p><span id="local-time">--:--</span> CT<br>Mon–Fri, 9–6</p>
+            </div>
+          </div>
+
+          <form class="project-form reveal" id="project-form" style="--delay: 100ms">
+            <div class="form-row">
+              <label>
+                <span>Your name *</span>
+                <input type="text" name="name" placeholder="Jane Doe" autocomplete="name" required>
+              </label>
+
+              <label>
+                <span>Email address *</span>
+                <input type="email" name="email" placeholder="jane@studio.com" autocomplete="email" required>
+              </label>
+            </div>
+
+            <label>
+              <span>Company / production</span>
+              <input type="text" name="company" placeholder="Your outfit">
+            </label>
+
+            <div class="form-row">
+              <label>
+                <span>What do you need? *</span>
+                <select name="service" required>
+                  <option value="" selected disabled>Choose a service</option>
+                  <option>Full post-production</option>
+                  <option>Film editing</option>
+                  <option>Color & finishing</option>
+                  <option>Sound & mix</option>
+                  <option>Motion & titles</option>
+                  <option>Social cutdowns</option>
+                </select>
+              </label>
+
+              <label>
+                <span>Working budget *</span>
+                <select name="budget" required>
+                  <option value="" selected disabled>Select a range</option>
+                  <option>$1k–$3k</option>
+                  <option>$3k–$7k</option>
+                  <option>$7k–$15k</option>
+                  <option>$15k–$30k</option>
+                  <option>$30k+</option>
+                </select>
+              </label>
+            </div>
+
+            <label>
+              <span>Tell us about the project *</span>
+              <textarea
+                name="message"
+                rows="4"
+                placeholder="The story, footage, deliverables, deadline—give us the lay of the land."
+                required
+              ></textarea>
+            </label>
+
+            <label class="honeypot" aria-hidden="true">
+              Leave this field empty
+              <input type="text" name="website" tabindex="-1" autocomplete="off">
+            </label>
+
+            <button class="submit-button" type="submit" data-magnetic>
+              <span>Send the brief</span>
+              <i aria-hidden="true">↗</i>
+            </button>
+
+            <p class="form-note">
+              This demo opens your email app with the project details.
+            </p>
+            <p class="form-status" id="form-status" role="status"></p>
+          </form>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>✦ HIGH NOON CUTS — © <span id="year">2026</span></p>
-    <a href="#top">Back to top ↑</a>
+    <div class="container">
+      <div class="footer__top">
+        <a class="brand brand--footer" href="#top">
+          <span class="brand__mark">✦</span>
+          <span class="brand__name">Dust <i>&</i> Frame</span>
+        </a>
+
+        <p>Story first.<br>Always.</p>
+
+        <div class="footer__socials">
+          <a href="#" aria-label="Vimeo">Vimeo ↗</a>
+          <a href="#" aria-label="Instagram">Instagram ↗</a>
+          <a href="#" aria-label="LinkedIn">LinkedIn ↗</a>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© <span id="year"></span> Dust & Frame Studio</span>
+        <span>Built with grit & good timing</span>
+        <a href="#top">Back to the top ↑</a>
+      </div>
+    </div>
   </footer>
 
-  <!-- Case study modal -->
-  <dialog class="case-modal" id="case-modal" aria-labelledby="case-title">
-    <button class="modal-close" type="button" data-close aria-label="Close">✕</button>
-    <p class="eyebrow" id="case-meta"></p>
-    <h3 id="case-title"></h3>
-    <p id="case-text"></p>
-    <ul id="case-tags" class="case-tags"></ul>
-  </dialog>
+  <!-- Shared video modal -->
+  <dialog class="video-modal" id="video-modal" aria-labelledby="video-modal-title">
+    <div class="video-modal__header">
+      <div>
+        <small>Now screening</small>
+        <h2 id="video-modal-title">Showreel</h2>
+        <p id="video-modal-meta"></p>
+      </div>
+      <button class="video-modal__close" type="button" aria-label="Close video">×</button>
+    </div>
 
-  <!-- Showreel modal -->
-  <dialog class="case-modal reel-modal" id="reel-modal" aria-label="Showreel">
-    <button class="modal-close" type="button" data-close aria-label="Close">✕</button>
-    <div class="reel-screen">
-      <p class="eyebrow">Showreel · 01:24</p>
-      <h3>Reel coming soon</h3>
-      <p>Replace this block with a &lt;video&gt; or an embedded player.</p>
+    <div class="video-modal__frame">
+      <video id="project-video" controls playsinline preload="metadata"></video>
     </div>
   </dialog>
+
+  <script src="script.js"></script>
 </body>
 </html>
