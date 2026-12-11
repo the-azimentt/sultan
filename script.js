@@ -1,164 +1,515 @@
 (() => {
-  const $ = (s, c = document) => c.querySelector(s);
-  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  "use strict";
+
   const body = document.body;
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
 
-  // Loader
-  const done = () => setTimeout(() => body.classList.add('is-loaded'), reduce ? 0 : 900);
-  document.readyState === 'complete' ? done() : addEventListener('load', done);
-  setTimeout(() => body.classList.add('is-loaded'), 4000);
+  /* =======================================================
+     Page loader
+     ======================================================= */
 
-  // Header state + parallax + active nav
-  const header = $('.site-header'), heroImg = $('.hero__background');
-  const links = $$('.main-nav a');
-  const bar = $('.progress span');
-  $$('img').forEach(i => i.addEventListener('error', () => { i.style.visibility = 'hidden'; }));
-  const onScroll = () => {
-    const y = scrollY;
-    header.classList.toggle('is-scrolled', y > 40);
-    const max = document.documentElement.scrollHeight - innerHeight;
-    if (bar) bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
-    if (heroImg && !reduce && y < innerHeight) heroImg.style.transform = `translateY(${y * 0.12}px) scale(1.06)`;
+  const revealPage = () => {
+    body.classList.add("is-loaded");
   };
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  const spy = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) links.forEach(a => a.classList.toggle('is-active', a.hash === '#' + e.target.id));
-  }), { rootMargin: '-45% 0px -50% 0px' });
-  $$('main section[id]').forEach(s => spy.observe(s));
 
-  // Mobile menu
-  const toggle = $('.menu-toggle');
-  const setMenu = open => {
-    body.classList.toggle('menu-open', open);
-    toggle.setAttribute('aria-expanded', open);
-    toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+  // Reveal promptly; do not make visitors wait for every portfolio image.
+  window.addEventListener("DOMContentLoaded", () => {
+    window.setTimeout(revealPage, prefersReducedMotion ? 0 : 850);
+  });
+
+  // Safety fallback if another resource blocks DOM events.
+  window.setTimeout(revealPage, 3000);
+
+  /* =======================================================
+     Header and mobile navigation
+     ======================================================= */
+
+  const header = document.getElementById("site-header");
+  const menuToggle = document.getElementById("menu-toggle");
+  const navigation = document.getElementById("site-nav");
+
+  const updateHeader = () => {
+    header.classList.toggle("is-scrolled", window.scrollY > 40);
   };
-  toggle.addEventListener('click', () => setMenu(!body.classList.contains('menu-open')));
-  links.forEach(a => a.addEventListener('click', () => setMenu(false)));
-  addEventListener('keydown', e => e.key === 'Escape' && setMenu(false));
 
-  // Reveal on scroll
-  const rev = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) {
-      const t = e.target; t.classList.add('is-visible'); rev.unobserve(t);
-      setTimeout(() => t.classList.remove('reveal', 'is-visible'), reduce ? 0 : 1000);
+  updateHeader();
+  window.addEventListener("scroll", updateHeader, { passive: true });
+
+  const closeNavigation = () => {
+    body.classList.remove("nav-open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation");
+  };
+
+  menuToggle.addEventListener("click", () => {
+    const willOpen = !body.classList.contains("nav-open");
+
+    body.classList.toggle("nav-open", willOpen);
+    menuToggle.setAttribute("aria-expanded", String(willOpen));
+    menuToggle.setAttribute(
+      "aria-label",
+      willOpen ? "Close navigation" : "Open navigation"
+    );
+  });
+
+  navigation.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", closeNavigation);
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 800) closeNavigation();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && body.classList.contains("nav-open")) {
+      closeNavigation();
+      menuToggle.focus();
     }
-  }), { threshold: 0.12 });
-  $$('.reveal').forEach(el => rev.observe(el));
+  });
 
-  // Custom cursor + magnetic buttons
-  if (matchMedia('(pointer: fine)').matches && !reduce) {
-    const dot = $('.cursor-dot'), ring = $('.cursor-ring');
-    let mx = 0, my = 0, rx = 0, ry = 0;
-    addEventListener('mousemove', e => {
-      mx = e.clientX; my = e.clientY;
-      dot.style.transform = `translate(${mx - 2.5}px,${my - 2.5}px)`;
-    });
-    (function loop() {
-      rx += (mx - rx) * 0.16; ry += (my - ry) * 0.16;
-      const s = ring.classList.contains('is-hovering') ? 27 : 17;
-      ring.style.transform = `translate(${rx - s}px,${ry - s}px)`;
-      requestAnimationFrame(loop);
-    })();
-    $$('a, button, summary, input, select, textarea, .grade-frame').forEach(el => {
-      el.addEventListener('mouseenter', () => ring.classList.add('is-hovering'));
-      el.addEventListener('mouseleave', () => ring.classList.remove('is-hovering'));
-    });
-    $$('.magnetic').forEach(el => {
-      el.addEventListener('mousemove', e => {
-        const r = el.getBoundingClientRect();
-        el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.2}px,${(e.clientY - r.top - r.height / 2) * 0.2}px)`;
-      });
-      el.addEventListener('mouseleave', () => (el.style.transform = ''));
-    });
+  /* =======================================================
+     Scroll reveal animations
+     ======================================================= */
+
+  const revealElements = document.querySelectorAll(".reveal");
+
+  if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+    revealElements.forEach((element) => element.classList.add("is-visible"));
+  } else {
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: "0px 0px -45px 0px"
+      }
+    );
+
+    revealElements.forEach((element) => revealObserver.observe(element));
   }
 
-  // Project filters
-  const cards = $$('.project-card'), fbtn = $$('.filters button');
-  fbtn.forEach(b => b.addEventListener('click', () => {
-    fbtn.forEach(x => { x.classList.toggle('is-active', x === b); x.setAttribute('aria-pressed', x === b); });
-    cards.forEach(c => {
-      const show = b.dataset.filter === 'all' || c.dataset.category === b.dataset.filter;
-      c.hidden = !show;
-      c.classList.remove('is-filtered-in', 'reveal');
-      if (show) { void c.offsetWidth; c.classList.add('is-filtered-in'); }
-    });
-  }));
+  /* =======================================================
+     Hero parallax
+     ======================================================= */
 
-  // Case study modal
-  const projects = {
-    ridgeline: ['Commercial · 2025', 'Built for the Wild', 'A 60-second brand film cut to the rhythm of boots on gravel, with natural sound carrying the story. Delivered in 16:9, 9:16 and 15s cutdowns.', ['Editing', 'Color', 'Sound', 'Cutdowns']],
-    neon: ['Music video · 2025', 'Neon Renegade', 'A night-ride performance piece edited on the beat, with high-contrast neon grading and layered sound design.', ['Editing', 'Color', 'VFX titles']],
-    lastlight: ['Short film · 2024', 'Before the Last Light', 'A quiet road-trip drama. The edit leans on silence and long takes, finished with a warm dusk grade.', ['Narrative edit', 'Grade', 'Mix']],
-    ironhorse: ['Campaign · 2024', 'No Quiet Roads', 'A launch campaign for a motorcycle maker: one hero film and twelve social edits from the same footage.', ['Editing', 'Social', 'Mastering']],
-    dust: ['Live session · 2024', 'Dust & Amplifiers', 'A three-camera live session cut for energy, with the audio remixed from multitrack stems.', ['Multicam', 'Audio mix', 'Color']],
-    wayhome: ['Documentary · 2023', 'The Long Way Home', 'A 40-minute documentary shaped from 60 hours of interviews and landscape footage.', ['Story edit', 'Archive', 'Finishing']]
+  const parallaxImage = document.querySelector("[data-parallax]");
+  let parallaxTicking = false;
+
+  const updateParallax = () => {
+    if (parallaxImage && !prefersReducedMotion) {
+      const distance = Math.min(window.scrollY * 0.12, 120);
+      parallaxImage.style.translate = `0 ${distance}px`;
+    }
+
+    parallaxTicking = false;
   };
-  const modal = $('#case-modal'), reel = $('#reel-modal');
-  const open = d => { d.showModal(); };
-  $$('.project-open').forEach(b => b.addEventListener('click', () => {
-    const p = projects[b.dataset.project]; if (!p) return;
-    $('#case-meta').textContent = p[0]; $('#case-title').textContent = p[1]; $('#case-text').textContent = p[2];
-    $('#case-tags').innerHTML = p[3].map(t => `<li>${t}</li>`).join('');
-    open(modal);
-  }));
-  $('[data-showreel]').addEventListener('click', () => open(reel));
-  $$('dialog').forEach(d => {
-    d.addEventListener('click', e => {
-      const r = d.getBoundingClientRect();
-      const outside = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-      if (outside || e.target.closest('[data-close]')) d.close();
-    });
-  });
 
-  // Color grade slider
-  const frame = $('.grade-frame'), range = $('.grade-range');
-  range.addEventListener('input', () => frame.style.setProperty('--grade', range.value + '%'));
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!parallaxTicking) {
+        window.requestAnimationFrame(updateParallax);
+        parallaxTicking = true;
+      }
+    },
+    { passive: true }
+  );
 
-  // Counters
-  const cio = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    cio.unobserve(e.target);
-    const el = e.target, end = +el.dataset.count, suf = el.dataset.suffix || '', t0 = performance.now();
-    const step = t => {
-      const k = Math.min((t - t0) / 1400, 1);
-      el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))) + (k === 1 ? suf : '');
-      if (k < 1) requestAnimationFrame(step);
+  /* =======================================================
+     Animated statistics
+     ======================================================= */
+
+  const counters = document.querySelectorAll("[data-count]");
+
+  const animateCounter = (element) => {
+    const target = Number(element.dataset.count);
+    const duration = 1600;
+    const startTime = performance.now();
+
+    const update = (currentTime) => {
+      const progress = Math.min((currentTime - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 4);
+
+      element.textContent = Math.round(target * eased).toLocaleString();
+
+      if (progress < 1) {
+        window.requestAnimationFrame(update);
+      }
     };
-    reduce ? (el.textContent = end + suf) : requestAnimationFrame(step);
-  }), { threshold: 0.6 });
-  $$('[data-count]').forEach(el => cio.observe(el));
 
-  // Testimonials
-  const quotes = $$('.quote-slider blockquote'), dots = $$('.quote-dots button');
-  let qi = 0, timer;
-  const showQ = i => {
-    qi = i;
-    quotes.forEach((q, n) => q.classList.toggle('is-active', n === i));
-    dots.forEach((d, n) => d.classList.toggle('is-active', n === i));
+    window.requestAnimationFrame(update);
   };
-  const auto = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => showQ((qi + 1) % quotes.length), 6000); };
-  dots.forEach((d, n) => d.addEventListener('click', () => { showQ(n); auto(); }));
-  auto();
 
-  // FAQ: one open at a time
-  const det = $$('.faq__list details');
-  det.forEach(d => d.addEventListener('toggle', () => d.open && det.forEach(o => o !== d && (o.open = false))));
+  if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+    counters.forEach((counter) => {
+      counter.textContent = Number(counter.dataset.count).toLocaleString();
+    });
+  } else {
+    const counterObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
 
-  // Contact form -> mailto draft
-  const form = $('#contact-form'), status = $('.form-status');
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    const f = new FormData(form);
-    const bad = ['name', 'email', 'message'].filter(k => !String(f.get(k)).trim() || (k === 'email' && !/^\S+@\S+\.\S+$/.test(f.get(k))));
-    ['name', 'email', 'message'].forEach(k => form.elements[k].classList.toggle('is-invalid', bad.includes(k)));
-    if (bad.length) { status.textContent = 'Please fill in the highlighted fields.'; return; }
-    const subj = encodeURIComponent(`${f.get('service')} — ${f.get('name')}`);
-    const msg = encodeURIComponent(`${f.get('message')}\n\nFrom: ${f.get('name')} <${f.get('email')}>`);
-    location.href = `mailto:hello@highnooncuts.com?subject=${subj}&body=${msg}`;
-    status.textContent = 'Opening your email app…';
+          animateCounter(entry.target);
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.6 }
+    );
+
+    counters.forEach((counter) => counterObserver.observe(counter));
+  }
+
+  /* =======================================================
+     Portfolio filtering
+     ======================================================= */
+
+  const filterButtons = document.querySelectorAll("[data-filter]");
+  const projects = document.querySelectorAll(".project-card");
+
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const selectedFilter = button.dataset.filter;
+
+      filterButtons.forEach((filterButton) => {
+        const isSelected = filterButton === button;
+
+        filterButton.classList.toggle("is-active", isSelected);
+        filterButton.setAttribute("aria-pressed", String(isSelected));
+      });
+
+      projects.forEach((project) => {
+        const shouldShow =
+          selectedFilter === "all" ||
+          project.dataset.category === selectedFilter;
+
+        project.hidden = !shouldShow;
+        project.classList.remove("is-filtering-in");
+
+        if (shouldShow) {
+          project.classList.add("is-visible");
+
+          // Restart the entry animation.
+          void project.offsetWidth;
+          project.classList.add("is-filtering-in");
+        }
+      });
+    });
   });
 
-  $('#year').textContent = new Date().getFullYear();
+  /* =======================================================
+     Service accordion
+     ======================================================= */
+
+  const serviceItems = document.querySelectorAll(".service-item");
+
+  serviceItems.forEach((item) => {
+    const trigger = item.querySelector(".service-item__trigger");
+
+    trigger.addEventListener("click", () => {
+      const wasOpen = item.classList.contains("is-open");
+
+      serviceItems.forEach((otherItem) => {
+        otherItem.classList.remove("is-open");
+        otherItem
+          .querySelector(".service-item__trigger")
+          .setAttribute("aria-expanded", "false");
+      });
+
+      if (!wasOpen) {
+        item.classList.add("is-open");
+        trigger.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+
+  /* =======================================================
+     Video modal
+     ======================================================= */
+
+  const videoModal = document.getElementById("video-modal");
+  const projectVideo = document.getElementById("project-video");
+  const videoTitle = document.getElementById("video-modal-title");
+  const videoMeta = document.getElementById("video-modal-meta");
+  const closeVideoButton = videoModal.querySelector(".video-modal__close");
+  const videoTriggers = document.querySelectorAll("[data-video]");
+
+  let lastVideoTrigger = null;
+
+  const openVideo = (trigger) => {
+    lastVideoTrigger = trigger;
+
+    videoTitle.textContent =
+      trigger.dataset.videoTitle || "Dust & Frame — Selected Film";
+
+    videoMeta.textContent = trigger.dataset.videoMeta || "";
+    projectVideo.src = trigger.dataset.video;
+
+    videoModal.showModal();
+    body.classList.add("modal-open");
+
+    const playAttempt = projectVideo.play();
+
+    if (playAttempt !== undefined) {
+      playAttempt.catch(() => {
+        // Autoplay can be blocked; native controls remain available.
+      });
+    }
+  };
+
+  const closeVideo = () => {
+    projectVideo.pause();
+    videoModal.close();
+  };
+
+  videoTriggers.forEach((trigger) => {
+    trigger.addEventListener("click", () => openVideo(trigger));
+  });
+
+  closeVideoButton.addEventListener("click", closeVideo);
+
+  videoModal.addEventListener("click", (event) => {
+    if (event.target === videoModal) closeVideo();
+  });
+
+  videoModal.addEventListener("close", () => {
+    projectVideo.pause();
+    projectVideo.removeAttribute("src");
+    projectVideo.load();
+
+    body.classList.remove("modal-open");
+
+    if (lastVideoTrigger) {
+      lastVideoTrigger.focus({ preventScroll: true });
+    }
+  });
+
+  /* =======================================================
+     Testimonial slider
+     ======================================================= */
+
+  const slides = [...document.querySelectorAll(".testimonial-slide")];
+  const previousTestimonial = document.getElementById("testimonial-prev");
+  const nextTestimonial = document.getElementById("testimonial-next");
+  const currentTestimonial = document.getElementById("testimonial-current");
+
+  let activeSlide = 0;
+  let testimonialTimer;
+
+  const showSlide = (index) => {
+    activeSlide = (index + slides.length) % slides.length;
+
+    slides.forEach((slide, slideIndex) => {
+      const isActive = slideIndex === activeSlide;
+
+      slide.classList.toggle("is-active", isActive);
+      slide.setAttribute("aria-hidden", String(!isActive));
+    });
+
+    currentTestimonial.textContent = String(activeSlide + 1).padStart(2, "0");
+  };
+
+  const restartTestimonialTimer = () => {
+    window.clearInterval(testimonialTimer);
+
+    if (!prefersReducedMotion) {
+      testimonialTimer = window.setInterval(() => {
+        showSlide(activeSlide + 1);
+      }, 8000);
+    }
+  };
+
+  previousTestimonial.addEventListener("click", () => {
+    showSlide(activeSlide - 1);
+    restartTestimonialTimer();
+  });
+
+  nextTestimonial.addEventListener("click", () => {
+    showSlide(activeSlide + 1);
+    restartTestimonialTimer();
+  });
+
+  restartTestimonialTimer();
+
+  /* =======================================================
+     Project inquiry form
+     Replace this mailto behavior with your backend or form
+     provider when deploying to production.
+     ======================================================= */
+
+  const projectForm = document.getElementById("project-form");
+  const formStatus = document.getElementById("form-status");
+
+  projectForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    if (!projectForm.checkValidity()) {
+      projectForm.reportValidity();
+      return;
+    }
+
+    const data = new FormData(projectForm);
+
+    // Basic honeypot spam protection.
+    if (data.get("website")) return;
+
+    const subject = `Project inquiry — ${data.get("company") || data.get("name")}`;
+
+    const message = [
+      `Name: ${data.get("name")}`,
+      `Email: ${data.get("email")}`,
+      `Company / production: ${data.get("company") || "Not supplied"}`,
+      `Service: ${data.get("service")}`,
+      `Budget: ${data.get("budget")}`,
+      "",
+      "Project details:",
+      data.get("message")
+    ].join("\n");
+
+    formStatus.textContent =
+      "Your brief is ready. Opening your email application…";
+
+    const mailto =
+      "mailto:hello@dustandframe.studio" +
+      `?subject=${encodeURIComponent(subject)}` +
+      `&body=${encodeURIComponent(message)}`;
+
+    window.location.href = mailto;
+  });
+
+  /* =======================================================
+     Local studio time and current year
+     ======================================================= */
+
+  const localTime = document.getElementById("local-time");
+
+  const updateStudioTime = () => {
+    try {
+      localTime.textContent = new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/Chicago",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true
+      }).format(new Date());
+    } catch (error) {
+      localTime.textContent = "Studio";
+    }
+  };
+
+  updateStudioTime();
+  window.setInterval(updateStudioTime, 30000);
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  /* =======================================================
+     Active navigation section
+     ======================================================= */
+
+  const navLinks = [...navigation.querySelectorAll("a")];
+  const observedSections = navLinks
+    .map((link) => document.querySelector(link.getAttribute("href")))
+    .filter(Boolean);
+
+  if ("IntersectionObserver" in window) {
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+
+          navLinks.forEach((link) => {
+            const isCurrent =
+              link.getAttribute("href") === `#${entry.target.id}`;
+
+            link.classList.toggle("is-active", isCurrent);
+
+            if (isCurrent) {
+              link.setAttribute("aria-current", "location");
+            } else {
+              link.removeAttribute("aria-current");
+            }
+          });
+        });
+      },
+      {
+        rootMargin: "-25% 0px -60% 0px",
+        threshold: 0
+      }
+    );
+
+    observedSections.forEach((section) => sectionObserver.observe(section));
+  }
+
+  /* =======================================================
+     Fine-pointer effects: custom cursor and magnetic buttons
+     ======================================================= */
+
+  const finePointer = window.matchMedia(
+    "(hover: hover) and (pointer: fine)"
+  ).matches;
+
+  if (finePointer && !prefersReducedMotion) {
+    const cursor = document.querySelector(".cursor");
+    let mouseX = -100;
+    let mouseY = -100;
+    let cursorX = -100;
+    let cursorY = -100;
+
+    document.addEventListener("mousemove", (event) => {
+      mouseX = event.clientX;
+      mouseY = event.clientY;
+    });
+
+    const renderCursor = () => {
+      cursorX += (mouseX - cursorX) * 0.2;
+      cursorY += (mouseY - cursorY) * 0.2;
+
+      cursor.style.left = `${cursorX}px`;
+      cursor.style.top = `${cursorY}px`;
+
+      window.requestAnimationFrame(renderCursor);
+    };
+
+    renderCursor();
+
+    document.querySelectorAll("[data-cursor='play']").forEach((element) => {
+      element.addEventListener("mouseenter", () => {
+        cursor.classList.add("is-play");
+      });
+
+      element.addEventListener("mouseleave", () => {
+        cursor.classList.remove("is-play");
+      });
+    });
+
+    document.addEventListener("mouseleave", () => {
+      cursor.style.opacity = "0";
+    });
+
+    document.addEventListener("mouseenter", () => {
+      cursor.style.opacity = "1";
+    });
+
+    document.querySelectorAll("[data-magnetic]").forEach((element) => {
+      element.addEventListener("mousemove", (event) => {
+        const bounds = element.getBoundingClientRect();
+        const offsetX = event.clientX - bounds.left - bounds.width / 2;
+        const offsetY = event.clientY - bounds.top - bounds.height / 2;
+
+        element.style.transform =
+          `translate(${offsetX * 0.12}px, ${offsetY * 0.12}px)`;
+      });
+
+      element.addEventListener("mouseleave", () => {
+        element.style.transform = "";
+      });
+    });
+  }
 })();
